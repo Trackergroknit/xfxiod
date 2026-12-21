@@ -1,0 +1,14 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "rust_sim_kernel_rs"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "rust_sim_kernel_rs"
+crate-type = ["cdylib"]
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = 3

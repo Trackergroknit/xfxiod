@@ -1,0 +1,5 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+interface:
+  display_name: "Lo2cin4BT"
+  short_description: "Run and explain Lo2cin4BT backtests"
+  default_prompt: "Use $lo2cin4bt to run a local backtest and explain the result from repo evidence."

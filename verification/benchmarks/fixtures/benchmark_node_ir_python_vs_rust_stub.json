@@ -1,0 +1,40 @@
+{
+  "benchmark_id": "benchmark_node_ir_python_vs_rust_stub",
+  "description": "Benchmark semantic node_ir runtime backends for sweep throughput.",
+  "inline_config": {
+    "dataloader": {
+      "source": "file",
+      "start_date": "2020-01-01",
+      "frequency": "1D",
+      "file_config": {
+        "file_path": "verification/fixtures/backtester/mini_ohlc_truth.csv",
+        "time_column": "Time",
+        "open_column": "Open",
+        "high_column": "High",
+        "low_column": "Low",
+        "close_column": "Close",
+        "volume_column": "Volume"
+      },
+      "predictor_config": {
+        "skip_predictor": true
+      }
+    },
+    "backtester": {
+      "strategy_mode": "semantic",
+      "strategy_contract_path": "verification/fixtures/backtester/strategy-mini-price-timer.json",
+      "selected_predictor": "Close",
+      "trading_params": {
+        "transaction_cost": 0.001,
+        "slippage": 0.0005,
+        "trade_delay": 1,
+        "trade_price": "open"
+      }
+    }
+  },
+  "modes": [
+    "node_ir_python_numba",
+    "node_ir_rust_kernel"
+  ],
+  "warmup_runs": 1,
+  "repeat": 3
+}
